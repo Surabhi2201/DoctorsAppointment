@@ -70,5 +70,5 @@ A full-stack web application that allows patients to book appointments with doct
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/doctor-appointment-app.git
+git clone https://github.com/Surabhi2201/DoctorsAppointment.git
 cd doctor-appointment-app
