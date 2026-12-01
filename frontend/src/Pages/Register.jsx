@@ -94,11 +94,6 @@ const Register = () => {
         <div className="register-visual-content">
 
           <div className="register-brand">
-            <img
-              src="/logo.png"
-              alt="MediCare"
-            />
-
             <span>MediCare</span>
           </div>
 
