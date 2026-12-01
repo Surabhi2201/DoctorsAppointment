@@ -1,4 +1,4 @@
-# MediCare: Doctor Appointment Booking Platform
+## Doctor Appointment Booking App
 
 A full-stack MERN application where patients book appointments with doctors, doctors manage their schedules, and admins approve doctor accounts.
 
@@ -111,33 +111,5 @@ JWT_SECRET=
 ### 4. Run the app
 
 ```bash
-# Backend
-cd backend
-npm run dev
-
-# Frontend
-cd frontend
-npm run dev
-
-# Admin dashboard
-cd admin
-npm run dev
-```
-
-## What I Learned
-
-- Designing role-based access for three user types (patient, doctor, admin)
-- Preventing double bookings and handling appointment status changes
-- Deploying a full-stack app across Vercel and Render
-
-<!-- Edit this to match your real experience. Interviewers often ask about it. -->
-
-## Roadmap
-
-- Migrate to Next.js and TypeScript
-- Add online payments and email reminders
-
-## Author
-
-**Surabhi**
-[GitHub](https://github.com/Surabhi2201)
+git clone https://github.com/your-username/doctor-appointment-app.git
+cd doctor-appointment-app
