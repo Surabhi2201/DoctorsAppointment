@@ -1,115 +1,155 @@
-## Doctor Appointment Booking App
-
-A full-stack MERN application where patients book appointments with doctors, doctors manage their schedules, and admins approve doctor accounts.
-
+# MediCare – Doctor Appointment Booking System
+ 
+A full-stack MERN application where patients browse doctors by specialty and book appointments, and administrators manage doctors, appointments and patient messages from a dedicated admin portal.
+ 
 ## Live Demo
-
-- **Patient website:** [medicare-frontend-phi.vercel.app](https://medicare-frontend-phi.vercel.app/)
-- **Admin dashboard:** [mediacre-dashboard.vercel.app](https://mediacre-dashboard.vercel.app/)
-- **Backend API:** [doctorsappointment-25zr.onrender.com](https://doctorsappointment-25zr.onrender.com)
-
-> **Note:** The backend runs on a free hosting tier, so the first request after a period of inactivity may take up to a minute to respond. Please wait for it to wake up.
-
+ 
+| Project | Link |
+|---------|------|
+| Patient website | [medicare-frontend-phi.vercel.app](https://medicare-frontend-phi.vercel.app/) |
+| Admin dashboard | [mediacre-dashboard.vercel.app](https://mediacre-dashboard.vercel.app/) |
+| Backend API | [doctorsappointment-25zr.onrender.com](https://doctorsappointment-25zr.onrender.com) |
+ 
+> **Note:** The backend runs on a free hosting tier, so the first request after a period of inactivity can take up to a minute. Please wait for it to wake up.
+ 
 ### Demo Logins
-
-| Role    | Email                 | Password         |
-|---------|-----------------------|------------------|
-| Patient | `ADD-DEMO-EMAIL`      | `ADD-PASSWORD`   |
-| Doctor  | `ADD-DEMO-EMAIL`      | `ADD-PASSWORD`   |
-| Admin   | `ADD-DEMO-EMAIL`      | `ADD-PASSWORD`   |
-
-<!-- Create separate demo accounts for this table. Do not use your real credentials. -->
-
+ 
+| Role    | Email              | Password         |
+|---------|--------------------|------------------|
+| Patient | `ADD-DEMO-EMAIL`   | `ADD-PASSWORD`   |
+| Admin   | `ADD-DEMO-EMAIL`   | `ADD-PASSWORD`   |
+ 
+> Use dedicated demo accounts here, never your real credentials.
+ 
 ## Screenshots
-
-<!-- Add 3-4 images: home page, booking flow, doctor panel, admin dashboard.
-     Upload them to a /screenshots folder in the repo, then use:
-     ![Home page](screenshots/home.png) -->
-
+ 
+### Patient Website
+ 
+| Home (logged out) | Home (logged in) |
+|:-:|:-:|
+| ![Home page](screenshots/image.png) | ![Home page, logged in](screenshots/home-patient.png) |
+ 
+| Create Account | Book Appointment |
+|:-:|:-:|
+| ![Create account](screenshots/new-account.png) | ![Appointment form](screenshots/appointment.png) |
+ 
+**Browse doctors by specialty**
+ 
+![Doctor cards](screenshots/doctors-frontend.png)
+ 
+**Mobile responsive**
+ 
+| Navigation menu | Doctor search and filters |
+|:-:|:-:|
+| <img src="screenshots/mobile-menu.png" width="220" alt="Mobile menu"> | <img src="screenshots/mobile-view.png" width="220" alt="Mobile doctor search and filters"> | <img src="screenshots/mobile-doctors.png" width="220" alt="Mobile doctor cards"> |
+ 
+### Admin Portal
+ 
+| Login | Overview |
+|:-:|:-:|
+| ![Admin login](screenshots/admin-login.png) | ![Admin overview](screenshots/admin-dashboard.png) |
+ 
+**Manage doctors**
+ 
+![Admin doctors](screenshots/admin-doctors.png)
+ 
 ## Features
-
-**Authentication & Authorization**
-- Registration and login for patients, doctors, and admins
-- JWT-based authentication with role-based access
-
-**Patient**
-- Browse doctors by specialty
-- Book appointments with validation
-- View booking history and appointment status
-
-**Doctor**
-- Apply for a doctor account
-- View and manage appointments
-- Update availability
-
-**Admin**
-- Approve or reject doctor applications
-- View user and doctor lists
-- Block or unblock users
-
-**Notifications & Calendar**
-- In-app alerts for new bookings, status changes, and approvals
-- Calendar view of appointments
-
-<!-- Before publishing: delete any feature above that you did not actually build.
-     If something is only partly built, write "basic" next to it. -->
-
+ 
+**Patient website**
+- Create an account and sign in
+- Browse doctors by specialty, with search and specialty filters
+- Book an appointment by choosing a department and doctor
+- Fully responsive layout for mobile and desktop
+**Admin portal**
+- Secure administrator login
+- Overview dashboard with totals for appointments, doctors, pending and confirmed bookings
+- Appointment table with patient, date, doctor, department and status
+- Change appointment status (Pending / Confirmed) and mark appointments as visited
+- View all registered doctors with contact details and active status
+- Add new doctors and add other admins
+- Messages section for patient enquiries
 ## Tech Stack
-
-**Frontend:** React.js, Redux, Axios, Tailwind CSS
-<!-- Keep only the styling library you actually used: Tailwind CSS or Bootstrap -->
-
-**Backend:** Node.js, Express.js, MongoDB, Mongoose, JWT, bcrypt
-
-**Deployment:** Vercel (frontend and admin), Render (backend), MongoDB Atlas
-
+ 
+| Layer | Technologies |
+|-------|--------------|
+| Frontend | React.js, Axios |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Auth | JWT, bcrypt |
+| Deployment | Vercel (patient site and admin), Render (API), MongoDB Atlas |
+ 
+## Project Structure
+ 
+```
+DoctorsAppointment/
+├── backend/     # Express API
+├── frontend/    # Patient website
+└── admin/       # Admin dashboard
+```
+ 
 ## Getting Started
-
+ 
 ### Prerequisites
-
+ 
 - Node.js v18 or higher
 - A MongoDB Atlas connection string, or MongoDB installed locally
 - Git
-
 ### 1. Clone the repository
-
+ 
 ```bash
 git clone https://github.com/Surabhi2201/DoctorsAppointment.git
 cd DoctorsAppointment
 ```
-
+ 
 ### 2. Install dependencies
-
+ 
 ```bash
 # Backend
 cd backend
 npm install
-
-# Frontend (from the project root)
+ 
+# Patient website
 cd ../frontend
 npm install
-
-# Admin dashboard (from the project root)
+ 
+# Admin dashboard
 cd ../admin
 npm install
 ```
-
-<!-- Change the folder names above to match your actual repo structure. -->
-
+ 
 ### 3. Set up environment variables
-
-Create a `.env` file in the backend folder:
-
+ 
+Create a `.env` file in the `backend` folder:
+ 
 ```env
 PORT=
 MONGODB_URI=
 JWT_SECRET=
 ```
-
-<!-- Replace these with the exact variable names your code uses. Names only, never real values. -->
-
+ 
+Replace these with the exact variable names your code uses. Add values locally only and never commit them.
+ 
 ### 4. Run the app
-
+ 
+Open three terminals, one per project:
+ 
 ```bash
-git clone https://github.com/your-username/doctor-appointment-app.git
-cd doctor-appointment-app
+# Terminal 1 – Backend
+cd backend
+npm run dev
+ 
+# Terminal 2 – Patient website
+cd frontend
+npm run dev
+ 
+# Terminal 3 – Admin dashboard
+cd admin
+npm run dev
+```
+ 
+Use `npm start` instead of `npm run dev` if that is what your `package.json` defines.
+ 
+## Author
+ 
+**Surabhi Waghmare** – [GitHub](https://github.com/Surabhi2201)
+ 
