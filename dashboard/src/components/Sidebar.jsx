@@ -113,7 +113,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
         {/* BRAND */}
         <div className="sidebar-brand">
           <img
-            src="/logo.png"
+            src="/img1.png"
             alt="MediCare"
           />
 
