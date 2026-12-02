@@ -16,8 +16,8 @@ A full-stack MERN application where patients browse doctors by specialty and boo
  
 | Role    | Email              | Password         |
 |---------|--------------------|------------------|
-| Patient | `ADD-DEMO-EMAIL`   | `ADD-PASSWORD`   |
-| Admin   | `ADD-DEMO-EMAIL`   | `ADD-PASSWORD`   |
+| Patient | `riya@example.com`   | `12345678`   |
+| Admin   | `admin@medicare.com`   | `Admin@12345`   |
  
 > Use dedicated demo accounts here, never your real credentials.
  
