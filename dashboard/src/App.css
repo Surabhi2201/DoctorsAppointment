@@ -308,6 +308,16 @@ body {
 .sidebar-overlay {
   display: none;
 }
+.sidebar-logo {
+  background: #fff;
+  padding: 8px;
+  border-radius: 14px;
+}
+.sidebar-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
 
 /* ---------- DASHBOARD HEADER ---------- */
 
@@ -2538,5 +2548,77 @@ h6 {
   .message-read-status {
     width: 100%;
     justify-content: center;
+  }
+}
+/* =========================================
+   GLOBAL BOX MODEL FIX (stops right-side clipping)
+   ========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SIDEBAR BRAND (CSS logo mark)
+   ========================================= */
+
+.sidebar-brand-mark {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--mc-teal);
+}
+
+.sidebar-brand-mark::before,
+.sidebar-brand-mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+.sidebar-brand-mark::before {
+  width: 18px;
+  height: 5px;
+}
+
+.sidebar-brand-mark::after {
+  width: 5px;
+  height: 18px;
+}
+
+/* On small screens, keep the brand clear of the menu button */
+@media (max-width: 1200px) {
+  .sidebar-brand {
+    padding-left: 52px;
+  }
+}
+@media (max-width: 1200px) {
+  /* Brand returns to normal padding */
+  .sidebar-brand {
+    padding-left: 10px;
+    padding-right: 52px; /* room for the close button */
+  }
+
+  /* When the menu is open, move the toggle to the sidebar's top-right */
+  .sidebar-mobile-toggle.is-open {
+    left: 198px;   /* 250px sidebar - 42px button - 10px gap */
+    top: 24px;
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+  }
+
+  .sidebar-mobile-toggle.is-open:hover {
+    background: rgba(255, 255, 255, 0.16);
   }
 }

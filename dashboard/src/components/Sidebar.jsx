@@ -112,10 +112,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
       >
         {/* BRAND */}
         <div className="sidebar-brand">
-          <img
-            src="/img1.png"
-            alt="MediCare"
-          />
+         <span className="sidebar-brand-mark" aria-hidden="true"/>
 
           {!collapsed && (
             <div>
@@ -240,17 +237,17 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
 
       {/* MOBILE MENU BUTTON */}
       <button
-        type="button"
-        className="sidebar-mobile-toggle"
-        onClick={() => setShow(!show)}
-        aria-label={
-          show
-            ? "Close navigation"
-            : "Open navigation"
-        }
-      >
-        {show ? <FiX /> : <FiMenu />}
-      </button>
+  type="button"
+  className={`sidebar-mobile-toggle ${show ? "is-open" : ""}`}
+  onClick={() => setShow(!show)}
+  aria-label={
+    show
+      ? "Close navigation"
+      : "Open navigation"
+  }
+>
+  {show ? <FiX /> : <FiMenu />}
+</button>
 
       {/* MOBILE OVERLAY */}
       {show && (
