@@ -20,6 +20,7 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: allowedOrigins,
+    allowedHeaders: ["Content-Type", "Authorization"],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   })

@@ -44,7 +44,7 @@ const Login = () => {
       );
 
       toast.success(res.data.message);
-
+      localStorage.setItem("adminToken",res.data.token);
       setIsAuthenticated(true);
 
       setEmail("");

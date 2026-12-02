@@ -4,6 +4,20 @@ import ErrorHandler from "./error.js";
 import jwt from "jsonwebtoken";
 
 // ======================================================
+// TOKEN HELPER: Authorization header first, then cookie
+// ======================================================
+
+const getToken = (req, cookieName) => {
+  const header = req.headers.authorization;
+
+  if (header && header.startsWith("Bearer ")) {
+    return header.split(" ")[1];
+  }
+
+  return req.cookies?.[cookieName];
+};
+
+// ======================================================
 // HELPER FUNCTION
 // ======================================================
 
@@ -17,10 +31,7 @@ const authenticateUser = async (token, expectedRole, next) => {
   let decoded;
 
   try {
-    decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET_KEY
-    );
+    decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
   } catch (error) {
     return next(
       new ErrorHandler("Invalid or expired authentication token!", 401)
@@ -47,20 +58,15 @@ const authenticateUser = async (token, expectedRole, next) => {
   return user;
 };
 
-
 // ======================================================
 // ADMIN AUTHENTICATION
 // ======================================================
 
 export const isAdminAuthenticated = catchAsyncErrors(
   async (req, res, next) => {
-    const token = req.cookies.adminToken;
+    const token = getToken(req, "adminToken");
 
-    const user = await authenticateUser(
-      token,
-      "Admin",
-      next
-    );
+    const user = await authenticateUser(token, "Admin", next);
 
     if (!user) return;
 
@@ -69,7 +75,6 @@ export const isAdminAuthenticated = catchAsyncErrors(
     next();
   }
 );
-
 
 // ======================================================
 // PATIENT AUTHENTICATION
@@ -77,13 +82,9 @@ export const isAdminAuthenticated = catchAsyncErrors(
 
 export const isPatientAuthenticated = catchAsyncErrors(
   async (req, res, next) => {
-    const token = req.cookies.patientToken;
+    const token = getToken(req, "patientToken");
 
-    const user = await authenticateUser(
-      token,
-      "Patient",
-      next
-    );
+    const user = await authenticateUser(token, "Patient", next);
 
     if (!user) return;
 
@@ -92,7 +93,6 @@ export const isPatientAuthenticated = catchAsyncErrors(
     next();
   }
 );
-
 
 // ======================================================
 // DOCTOR AUTHENTICATION
@@ -100,13 +100,9 @@ export const isPatientAuthenticated = catchAsyncErrors(
 
 export const isDoctorAuthenticated = catchAsyncErrors(
   async (req, res, next) => {
-    const token = req.cookies.doctorToken;
+    const token = getToken(req, "doctorToken");
 
-    const user = await authenticateUser(
-      token,
-      "Doctor",
-      next
-    );
+    const user = await authenticateUser(token, "Doctor", next);
 
     if (!user) return;
 
@@ -115,7 +111,6 @@ export const isDoctorAuthenticated = catchAsyncErrors(
     next();
   }
 );
-
 
 // ======================================================
 // ROLE-BASED AUTHORIZATION
@@ -125,10 +120,7 @@ export const isAuthorized = (...roles) => {
   return (req, res, next) => {
     if (!req.user) {
       return next(
-        new ErrorHandler(
-          "User is not authenticated!",
-          401
-        )
+        new ErrorHandler("User is not authenticated!", 401)
       );
     }
 

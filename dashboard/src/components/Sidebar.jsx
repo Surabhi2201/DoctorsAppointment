@@ -53,7 +53,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
       );
 
       toast.success(data.message);
-
+      localStorage.removeItem("adminToken");
       setIsAuthenticated(false);
       navigateTo("/login");
       closeMobileMenu();
