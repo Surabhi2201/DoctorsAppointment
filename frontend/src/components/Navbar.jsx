@@ -18,6 +18,7 @@ const Navbar = () => {
   const {
     isAuthenticated,
     setIsAuthenticated,
+    user
   } = useContext(Context);
 
   const navigateTo = useNavigate();
@@ -37,7 +38,7 @@ const Navbar = () => {
       );
 
       toast.success(data.message);
-
+      localStorage.removeItem("patientToken");
       setIsAuthenticated(false);
 
       navigateTo("/");
@@ -131,28 +132,33 @@ const Navbar = () => {
 
           <div className="nav-actions">
 
-            {isAuthenticated ? (
-              <button
-                type="button"
-                className="nav-login-btn"
-                onClick={handleLogout}
-              >
-                <FiLogOut />
-                Logout
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="nav-login-btn"
-                onClick={() => {
-                  navigateTo("/login");
-                  closeMenu();
-                }}
-              >
-                <FiLogIn />
-                Login
-              </button>
-            )}
+          {isAuthenticated ? (
+  <>
+    {user?.firstName && (
+      <span className="nav-user">Hi, {user.firstName}</span>
+    )}
+    <button
+      type="button"
+      className="nav-login-btn"
+      onClick={handleLogout}
+    >
+      <FiLogOut />
+      Logout
+    </button>
+  </>
+) : (
+  <button
+    type="button"
+    className="nav-login-btn"
+    onClick={() => {
+      navigateTo("/login");
+      closeMenu();
+    }}
+  >
+    <FiLogIn />
+    Login
+  </button>
+)}
 
             <Link
               to="/appointment"

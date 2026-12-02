@@ -4341,3 +4341,13 @@ input[type="time"]:before {
     height: 44px;
   }
 }
+.nav-user {
+  font-weight: 600;
+  color: #0b1f33;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .nav-user { display: none; }
+}
